@@ -15,42 +15,60 @@
       "duree": "1h / 1h15",
       "prix": 150,
       "forfait": false,
-      "description": "Technique manuelle Renata França ciblant les zones de rétention et les tissus adipeux. Des mouvements profonds et sculptants pour remodeler la silhouette et tonifier les tissus. Complément idéal du drainage lymphatique."
+      "description": "Technique manuelle Renata França ciblant les zones de rétention et les tissus adipeux. Des mouvements profonds et sculptants pour remodeler la silhouette et tonifier les tissus. Complément idéal du drainage lymphatique.",
+      "promo_prix": 130,
+      "promo_fin": "2026-12-24",
+      "promo_label": "Offre de Noël"
     },
     {
       "nom": "Madothérapie Olfa Perbal Paris",
       "duree": "1h / 1h15",
       "prix": 150,
       "forfait": false,
-      "description": "Technique d'origine colombienne utilisant des outils en bois (maderos) pour drainer et remodeler la silhouette. Une approche complémentaire aux techniques manuelles pour des résultats amplifiés."
+      "description": "Technique d'origine colombienne utilisant des outils en bois (maderos) pour drainer et remodeler la silhouette. Une approche complémentaire aux techniques manuelles pour des résultats amplifiés.",
+      "promo_prix": 130,
+      "promo_fin": "2026-12-24",
+      "promo_label": "Offre de Noël"
     },
     {
       "nom": "Body Care (drainage + remodelage + madothérapie)",
       "duree": "1h / 1h15",
       "prix": 150,
       "forfait": false,
-      "description": "Association du drainage lymphatique, du remodelage et de la madothérapie en une seule séance complète. Le protocole intégral Casa d'Oro pour des résultats maximaux sur la silhouette, la circulation et l'éclat de la peau."
+      "description": "Association du drainage lymphatique, du remodelage et de la madothérapie en une seule séance complète. Le protocole intégral Casa d'Oro pour des résultats maximaux sur la silhouette, la circulation et l'éclat de la peau.",
+      "promo_prix": 130,
+      "promo_fin": "2026-12-24",
+      "promo_label": "Offre de Noël"
     },
     {
       "nom": "Body Care (drainage + remodelage + madothérapie)",
       "duree": "1h30 / 1h45",
       "prix": 200,
       "forfait": false,
-      "description": "Association du drainage lymphatique, du remodelage et de la madothérapie en une seule séance complète. Le protocole intégral Casa d'Oro pour des résultats maximaux sur la silhouette, la circulation et l'éclat de la peau."
+      "description": "Association du drainage lymphatique, du remodelage et de la madothérapie en une seule séance complète. Le protocole intégral Casa d'Oro pour des résultats maximaux sur la silhouette, la circulation et l'éclat de la peau.",
+      "promo_prix": 180,
+      "promo_fin": "2026-12-24",
+      "promo_label": "Offre de Noël"
     },
     {
       "nom": "Face Care — drainage, remodelage, lithothérapie",
       "duree": "1h",
       "prix": 125,
       "forfait": false,
-      "description": "Soin visage complet alliant drainage lymphatique, remodelage facial et lithothérapie (pierres de jade). Lisse les traits, redessine les contours du visage et apporte un éclat immédiat."
+      "description": "Soin visage complet alliant drainage lymphatique, remodelage facial et lithothérapie (pierres de jade). Lisse les traits, redessine les contours du visage et apporte un éclat immédiat.",
+      "promo_prix": 100,
+      "promo_fin": "2026-12-24",
+      "promo_label": "Offre de Noël"
     },
     {
       "nom": "Miracle Face — drainage, remodelage",
       "duree": "30 min",
       "prix": 75,
       "forfait": false,
-      "description": "Soin visage de la méthode Renata França : une synergie de drainage lymphatique et de remodelage facial, en 30 minutes."
+      "description": "Soin visage de la méthode Renata França : une synergie de drainage lymphatique et de remodelage facial, en 30 minutes.",
+      "promo_prix": 60,
+      "promo_fin": "2026-12-24",
+      "promo_label": "Offre de Noël"
     },
     {
       "nom": "Forfait 5 séances corps",
