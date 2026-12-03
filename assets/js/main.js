@@ -14,6 +14,33 @@ const STRIPE_LINKS = {
   custom: 'https://buy.stripe.com/LIEN_MONTANT_LIBRE',
 };
 
+// Offre de Noël sur les bons cadeaux (jusqu'au dernier jour inclus).
+// Sans lien Stripe au nouveau montant, la demande est envoyée par email.
+const OFFRE_BONS_CADEAUX = {
+  fin: '2026-12-24',
+  label: 'Offre de Noël',
+  prix: {
+    'Drainage lymphatique Renata França': 130,
+    'Remodelage Renata França': 130,
+    'Madothérapie Olfa Perbal Paris': 130,
+    'Body Care (1h/1h15)': 130,
+    'Body Care (1h30/1h45)': 180,
+    'Face Care': 100,
+  },
+};
+
+function appliquerOffreBonsCadeaux() {
+  const select = document.getElementById('bc-soin');
+  if (!select || new Date() > new Date(OFFRE_BONS_CADEAUX.fin + 'T23:59:59')) return;
+  select.querySelectorAll('option').forEach(opt => {
+    const [montant, soin] = opt.value.split('|');
+    const promo = OFFRE_BONS_CADEAUX.prix[soin];
+    if (!promo) return;
+    opt.value = `${promo}|${soin}`;
+    opt.textContent = `${soin} — ${promo} € au lieu de ${montant} € (${OFFRE_BONS_CADEAUX.label})`;
+  });
+}
+
 function ouvrirBonCadeau() {
   const modal = document.getElementById('bon-cadeau-modal');
   if (!modal) return;
@@ -31,6 +58,7 @@ function fermerBonCadeau() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  appliquerOffreBonsCadeaux();
   // Web3Forms handler
   document.querySelectorAll('form[data-w3f]').forEach(form => {
     form.addEventListener('submit', async e => {
@@ -93,18 +121,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const offreur      = document.getElementById('bc-offreur').value;
       const destinataire = document.getElementById('bc-destinataire').value;
       const email        = document.getElementById('bc-email').value;
-      if (montant === 'custom') {
-        const libre = parseInt(document.getElementById('bc-montant-libre').value);
+      const libre = montant === 'custom' ? parseInt(document.getElementById('bc-montant-libre').value) : parseInt(montant);
+      const lien = STRIPE_LINKS[libre];
+      const sansLien = montant === 'custom' || !lien || lien.includes('LIEN_');
+      if (sansLien) {
         if (!libre || libre < 1) { alert('Veuillez saisir un montant valide.'); return; }
         const btn = bcForm.querySelector('[type="submit"]');
         btn.disabled = true;
         try {
           const fd = new FormData();
           fd.append('access_key', '64b110c1-28ef-4db8-a60c-2ea199508251');
-          fd.append('subject', 'Bon Cadeau – Montant libre');
+          fd.append('subject', montant === 'custom' ? 'Bon Cadeau – Montant libre' : `Bon Cadeau – ${soin} ${libre} € (à régler)`);
           fd.append('from_name', offreur);
           fd.append('email', email);
-          fd.append('message', `Demande de bon cadeau montant libre\n\nOffreur : ${offreur}\nDestinataire : ${destinataire}\nEmail : ${email}\nMontant souhaité : ${libre} €\nSoin : ${soin || 'Non précisé'}`);
+          fd.append('message', `Demande de bon cadeau ${montant === 'custom' ? 'montant libre' : '(paiement à envoyer au client)'}\n\nOffreur : ${offreur}\nDestinataire : ${destinataire}\nEmail : ${email}\nMontant souhaité : ${libre} €\nSoin : ${soin || 'Non précisé'}`);
           const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
           const json = await res.json();
           if (json.success) {

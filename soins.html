@@ -329,24 +329,6 @@
   }
 
 
-  document.getElementById('bon-cadeau-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const val = document.getElementById('bc-soin').value;
-    if (!val) return;
-    const [montant, soin] = val.split('|');
-    const offreur     = document.getElementById('bc-offreur').value;
-    const destinataire = document.getElementById('bc-destinataire').value;
-    const email       = document.getElementById('bc-email').value;
-    const stripeUrl   = STRIPE_LINKS[parseInt(montant)];
-    if (!stripeUrl || stripeUrl.includes('LIEN_')) {
-      alert('Le paiement en ligne sera bientôt disponible. Contactez-nous directement.');
-      return;
-    }
-    const url = stripeUrl
-      + '?prefilled_email=' + encodeURIComponent(email)
-      + '&client_reference_id=' + encodeURIComponent('BON|' + soin + '|Pour:' + destinataire + '|De:' + offreur);
-    window.location.href = url;
-  });
 </script>
 </body>
 </html>
