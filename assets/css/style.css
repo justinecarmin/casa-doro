@@ -1119,3 +1119,28 @@ button.prochaine-card__statut {
 .noel .promo-banner__icon { color: var(--noel-rouge); }
 .soin-card__price .soin-card__promo-label { display: block; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--noel-rouge, var(--gold)); margin-bottom: 4px; }
 .soin-card__ancien { font-size: 0.6em; color: var(--text-muted); margin-right: 4px; }
+
+/* Petits chapeaux de Noël en bas de page (période .noel) */
+.noel .footer { position: relative; }
+.noel .footer::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  top: -24px;
+  height: 24px;
+  background: url('../images/noel/chapeaux-rangee.svg') repeat-x center bottom / 41px 24px;
+  pointer-events: none;
+}
+.noel .footer__logo { position: relative; justify-self: start; }
+.noel .footer__logo::before {
+  content: '';
+  position: absolute;
+  left: -14px; top: -20px;
+  width: 26px; height: 23px;
+  background: url('../images/noel/chapeau.svg') no-repeat center / contain;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  .noel .footer__logo { justify-self: center; }
+}
