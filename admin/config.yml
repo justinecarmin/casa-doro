@@ -32,6 +32,9 @@ collections:
               - { label: "Nom", name: "nom", widget: "string" }
               - { label: "Durée", name: "duree", widget: "string", required: false }
               - { label: "Prix (€)", name: "prix", widget: "number" }
+              - { label: "Prix promo (€)", name: "promo_prix", widget: "number", required: false }
+              - { label: "Fin de la promo (AAAA-MM-JJ)", name: "promo_fin", widget: "string", required: false }
+              - { label: "Nom de l'offre", name: "promo_label", widget: "string", required: false }
               - { label: "Forfait", name: "forfait", widget: "boolean", default: false }
               - { label: "Description", name: "description", widget: "text", required: false }
           - label: "Reiki"

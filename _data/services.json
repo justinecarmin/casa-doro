@@ -119,28 +119,40 @@
       "duree": "",
       "prix": 225,
       "forfait": false,
-      "description": "Un soin corps de 1h15 associé au Miracle Face (30 min) pour le visage, en une seule séance."
+      "description": "Un soin corps de 1h15 associé au Miracle Face (30 min) pour le visage, en une seule séance.",
+      "promo_prix": 190,
+      "promo_fin": "2026-12-24",
+      "promo_label": "Offre de Noël"
     },
     {
       "nom": "Combo Corps 1h15 + Face Care 1h",
       "duree": "",
       "prix": 275,
       "forfait": false,
-      "description": "Un soin corps de 1h15 associé au Face Care (1h) pour le visage, en une seule séance."
+      "description": "Un soin corps de 1h15 associé au Face Care (1h) pour le visage, en une seule séance.",
+      "promo_prix": 230,
+      "promo_fin": "2026-12-24",
+      "promo_label": "Offre de Noël"
     },
     {
-      "nom": "Combo Corps 1h30 + Miracle Face 30 min",
+      "nom": "Combo Corps 1h30 / 1h45 + Miracle Face 30 min",
       "duree": "",
       "prix": 275,
       "forfait": false,
-      "description": "Un soin corps de 1h30 associé au Miracle Face (30 min) pour le visage, en une seule séance."
+      "description": "Un soin corps de 1h30 / 1h45 associé au Miracle Face (30 min) pour le visage, en une seule séance.",
+      "promo_prix": 240,
+      "promo_fin": "2026-12-24",
+      "promo_label": "Offre de Noël"
     },
     {
-      "nom": "Combo Corps 1h30 + Face Care 1h",
+      "nom": "Combo Corps 1h30 / 1h45 + Face Care 1h",
       "duree": "",
       "prix": 325,
       "forfait": false,
-      "description": "Un soin corps de 1h30 associé au Face Care (1h) pour le visage, en une seule séance."
+      "description": "Un soin corps de 1h30 / 1h45 associé au Face Care (1h) pour le visage, en une seule séance.",
+      "promo_prix": 280,
+      "promo_fin": "2026-12-24",
+      "promo_label": "Offre de Noël"
     }
   ],
   "reiki": [
