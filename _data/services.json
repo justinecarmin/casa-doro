@@ -2,7 +2,7 @@
   "corps_visage": [
     {
       "nom": "Drainage lymphatique Renata França",
-      "duree": "1h / 1h15",
+      "duree": "1h15",
       "prix": 150,
       "forfait": false,
       "description": "Technique manuelle Renata França — des mouvements rythmés et drainants pour stimuler la circulation lymphatique, réduire les gonflements et affiner la silhouette. Résultats visibles dès la première séance.",
@@ -12,7 +12,7 @@
     },
     {
       "nom": "Remodelage Renata França",
-      "duree": "1h / 1h15",
+      "duree": "1h15",
       "prix": 150,
       "forfait": false,
       "description": "Technique manuelle Renata França ciblant les zones de rétention et les tissus adipeux. Des mouvements profonds et sculptants pour remodeler la silhouette et tonifier les tissus. Complément idéal du drainage lymphatique.",
@@ -22,7 +22,7 @@
     },
     {
       "nom": "Madothérapie Olfa Perbal Paris",
-      "duree": "1h / 1h15",
+      "duree": "1h15",
       "prix": 150,
       "forfait": false,
       "description": "Technique d'origine colombienne utilisant des outils en bois (maderos) pour drainer et remodeler la silhouette. Une approche complémentaire aux techniques manuelles pour des résultats amplifiés.",
@@ -32,7 +32,7 @@
     },
     {
       "nom": "Body Care (drainage + remodelage + madothérapie)",
-      "duree": "1h / 1h15",
+      "duree": "1h15",
       "prix": 150,
       "forfait": false,
       "description": "Association du drainage lymphatique, du remodelage et de la madothérapie en une seule séance complète. Le protocole intégral Casa d'Oro pour des résultats maximaux sur la silhouette, la circulation et l'éclat de la peau.",
@@ -42,7 +42,7 @@
     },
     {
       "nom": "Body Care (drainage + remodelage + madothérapie)",
-      "duree": "1h30 / 1h45",
+      "duree": "1h45",
       "prix": 200,
       "forfait": false,
       "description": "Association du drainage lymphatique, du remodelage et de la madothérapie en une seule séance complète. Le protocole intégral Casa d'Oro pour des résultats maximaux sur la silhouette, la circulation et l'éclat de la peau.",
@@ -72,28 +72,28 @@
     },
     {
       "nom": "Forfait 5 séances corps",
-      "duree": "1h / 1h15",
+      "duree": "1h15",
       "prix": 650,
       "forfait": true,
       "description": "Décuple les résultats et les bienfaits dans le temps."
     },
     {
       "nom": "Forfait 10 séances corps",
-      "duree": "1h / 1h15",
+      "duree": "1h15",
       "prix": 1100,
       "forfait": true,
       "description": "Décuple les résultats et les bienfaits dans le temps."
     },
     {
       "nom": "Forfait 5 séances corps",
-      "duree": "1h30 / 1h45",
+      "duree": "1h45",
       "prix": 900,
       "forfait": true,
       "description": "Décuple les résultats et les bienfaits dans le temps."
     },
     {
       "nom": "Forfait 10 séances corps",
-      "duree": "1h30 / 1h45",
+      "duree": "1h45",
       "prix": 1600,
       "forfait": true,
       "description": "Décuple les résultats et les bienfaits dans le temps."
@@ -135,21 +135,21 @@
       "promo_label": "Offre de Noël"
     },
     {
-      "nom": "Combo Corps 1h30 / 1h45 + Miracle Face 30 min",
+      "nom": "Combo Corps 1h45 + Miracle Face 30 min",
       "duree": "",
       "prix": 275,
       "forfait": false,
-      "description": "Un soin corps de 1h30 / 1h45 associé au Miracle Face (30 min) pour le visage, en une seule séance.",
+      "description": "Un soin corps de 1h45 associé au Miracle Face (30 min) pour le visage, en une seule séance.",
       "promo_prix": 240,
       "promo_fin": "2026-12-24",
       "promo_label": "Offre de Noël"
     },
     {
-      "nom": "Combo Corps 1h30 / 1h45 + Face Care 1h",
+      "nom": "Combo Corps 1h45 + Face Care 1h",
       "duree": "",
       "prix": 325,
       "forfait": false,
-      "description": "Un soin corps de 1h30 / 1h45 associé au Face Care (1h) pour le visage, en une seule séance.",
+      "description": "Un soin corps de 1h45 associé au Face Care (1h) pour le visage, en une seule séance.",
       "promo_prix": 280,
       "promo_fin": "2026-12-24",
       "promo_label": "Offre de Noël"

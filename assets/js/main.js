@@ -23,8 +23,8 @@ const OFFRE_BONS_CADEAUX = {
     'Drainage lymphatique Renata França': 130,
     'Remodelage Renata França': 130,
     'Madothérapie Olfa Perbal Paris': 130,
-    'Body Care (1h/1h15)': 130,
-    'Body Care (1h30/1h45)': 180,
+    'Body Care (1h15)': 130,
+    'Body Care (1h45)': 180,
     'Face Care': 100,
   },
 };
