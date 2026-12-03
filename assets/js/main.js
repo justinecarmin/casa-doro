@@ -19,6 +19,7 @@ const STRIPE_LINKS = {
 const OFFRE_BONS_CADEAUX = {
   fin: '2026-12-24',
   label: 'Offre de Noël',
+  validite: '3 mois',
   prix: {
     'Drainage lymphatique Renata França': 130,
     'Remodelage Renata França': 130,
@@ -32,6 +33,10 @@ const OFFRE_BONS_CADEAUX = {
 function appliquerOffreBonsCadeaux() {
   const select = document.getElementById('bc-soin');
   if (!select || new Date() > new Date(OFFRE_BONS_CADEAUX.fin + 'T23:59:59')) return;
+  const form = document.getElementById('bon-cadeau-form');
+  if (form && !form.querySelector('.bc-validite')) {
+    form.insertAdjacentHTML('afterbegin', `<p class="bc-validite">✦ ${OFFRE_BONS_CADEAUX.label} : bons cadeaux valables ${OFFRE_BONS_CADEAUX.validite}.</p>`);
+  }
   select.querySelectorAll('option').forEach(opt => {
     const [montant, soin] = opt.value.split('|');
     const promo = OFFRE_BONS_CADEAUX.prix[soin];
