@@ -48,7 +48,12 @@ function renderServiceTable(items, selector) {
     const nameCell = s.description
       ? `<details class="soin-details"><summary>${esc(s.nom)}${dureeSpan}</summary><p class="soin-details__desc">${esc(s.description)}</p></details>`
       : `${esc(s.nom)}${dureeSpan}`;
-    return `<tr class="${s.forfait ? 'forfait-row' : ''}"><td>${nameCell}</td><td>${s.prix} €</td></tr>`;
+    // Prix promo affiché jusqu'à promo_fin incluse, puis retour automatique au prix normal
+    const promo = s.promo_prix && s.promo_fin && new Date() <= new Date(s.promo_fin + 'T23:59:59');
+    const prixCell = promo
+      ? `<span class="soin-promo__label">${esc(s.promo_label || 'Offre')}</span><s class="soin-promo__ancien">${s.prix} €</s> <span class="soin-promo__prix">${s.promo_prix} €</span>`
+      : `${s.prix} €`;
+    return `<tr class="${s.forfait ? 'forfait-row' : ''}"><td>${nameCell}</td><td>${prixCell}</td></tr>`;
   }).join('');
 }
 

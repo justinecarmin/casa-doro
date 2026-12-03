@@ -1071,3 +1071,8 @@ button.prochaine-card__statut {
   .cal-ligne { grid-template-columns: 56px 1fr; }
   .cal-ligne__cta { display: none; }
 }
+
+/* Prix promo dans la carte des soins */
+.soin-promo__label { display: block; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+.soin-promo__ancien { color: var(--text-muted); font-size: 0.85em; }
+.soin-promo__prix { color: var(--gold); }

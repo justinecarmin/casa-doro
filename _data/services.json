@@ -5,7 +5,10 @@
       "duree": "1h / 1h15",
       "prix": 150,
       "forfait": false,
-      "description": "Technique manuelle Renata França — des mouvements rythmés et drainants pour stimuler la circulation lymphatique, réduire les gonflements et affiner la silhouette. Résultats visibles dès la première séance."
+      "description": "Technique manuelle Renata França — des mouvements rythmés et drainants pour stimuler la circulation lymphatique, réduire les gonflements et affiner la silhouette. Résultats visibles dès la première séance.",
+      "promo_prix": 130,
+      "promo_fin": "2026-12-24",
+      "promo_label": "Offre de Noël"
     },
     {
       "nom": "Remodelage Renata França",
