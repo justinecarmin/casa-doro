@@ -219,3 +219,12 @@ document.querySelectorAll('.promo-banner[data-fin]').forEach(banner => {
     if (reduit) dessiner(); else animer();
   });
 })();
+
+// ---- Prix promo sur les cartes de soins de l'accueil (data-promo, data-promo-fin = dernier jour inclus) ----
+document.querySelectorAll('.soin-card__price[data-promo]').forEach(el => {
+  if (new Date() > new Date(el.dataset.promoFin + 'T23:59:59')) return;
+  const prix = el.firstChild.textContent.trim();
+  el.firstChild.textContent = '';
+  el.insertAdjacentHTML('afterbegin',
+    `<span class="soin-card__promo-label">${el.dataset.promoLabel || 'Offre'}</span><s class="soin-card__ancien">${prix}</s> ${el.dataset.promo} `);
+});

@@ -1117,3 +1117,5 @@ button.prochaine-card__statut {
 /* Bannières d'offres : liseré rouge discret */
 .noel .promo-banner { border-left: 3px solid var(--noel-rouge); }
 .noel .promo-banner__icon { color: var(--noel-rouge); }
+.soin-card__price .soin-card__promo-label { display: block; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--noel-rouge, var(--gold)); margin-bottom: 4px; }
+.soin-card__ancien { font-size: 0.6em; color: var(--text-muted); margin-right: 4px; }
