@@ -23,6 +23,12 @@ function trouverCadeau(id) {
   return null;
 }
 
+// Code du bon, ex. CDO-7KQ2MX (sans 0/O ni 1/I pour éviter les confusions)
+const genererCode = () => {
+  const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return 'CDO-' + Array.from(require('crypto').randomBytes(6), b => c[b % c.length]).join('');
+};
+
 const nettoyer = (txt, max) => String(txt || '').replace(/\s+/g, ' ').trim().slice(0, max);
 
 exports.handler = async (event) => {
@@ -59,6 +65,7 @@ exports.handler = async (event) => {
   }
 
   const validite = offreActive() ? catalogue.offre.validite : catalogue.validite_normale;
+  const code = genererCode();
   const site = process.env.URL || `https://${event.headers.host}`;
 
   const p = new URLSearchParams();
@@ -72,15 +79,16 @@ exports.handler = async (event) => {
   p.append('line_items[0][price_data][product_data][name]', `Bon cadeau — ${nom}`);
   p.append('line_items[0][price_data][product_data][description]',
     `Pour ${destinataire}, de la part de ${offreur}. Valable ${validite}.`);
-  p.append('client_reference_id', `BON|${d.cadeau}|${montant}EUR`);
+  p.append('client_reference_id', `${code}|${d.cadeau}|${montant}EUR`);
+  p.append('metadata[code]', code);
   p.append('metadata[type]', 'bon_cadeau');
   p.append('metadata[cadeau]', nom);
   p.append('metadata[offert_par]', offreur);
   p.append('metadata[pour]', destinataire);
   p.append('metadata[validite]', validite);
   if (mot) p.append('metadata[petit_mot]', mot);
-  p.append('payment_intent_data[description]', `Bon cadeau ${nom} — pour ${destinataire} (de ${offreur})`);
-  p.append('success_url', `${site}/bon-cadeau.html?paiement=ok`);
+  p.append('payment_intent_data[description]', `Bon cadeau ${code} — ${nom} — pour ${destinataire} (de ${offreur})`);
+  p.append('success_url', `${site}/bon-cadeau.html?paiement=ok&session={CHECKOUT_SESSION_ID}`);
   p.append('cancel_url', `${site}/bon-cadeau.html?paiement=annule`);
 
   try {

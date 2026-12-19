@@ -1201,7 +1201,7 @@ button.prochaine-card__statut {
 .bc-cgv { font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 16px; }
 .bc-cgv a { text-decoration: underline; }
 .bc-fin { text-align: center; padding: 24px 0; }
-.bc-fin p { font-size: 14px; color: var(--text-muted); line-height: 2; margin-bottom: 32px; }
+.bc-fin__intro p, .bc-fin > p { font-size: 14px; color: var(--text-muted); line-height: 2; margin-bottom: 32px; }
 @media (max-width: 640px) {
   .bc-tunnel { padding: 32px 16px 56px; }
   .bc-etapes__item { font-size: 0; letter-spacing: 0; }
@@ -1214,4 +1214,34 @@ button.prochaine-card__statut {
   .bc-grille { grid-template-columns: 1fr; gap: 0; }
   .bc-libre__ligne { flex-direction: column; }
   .bc-actions { flex-direction: column-reverse; }
+}
+
+/* Bon cadeau imprimable (après paiement) */
+.bc-imprimable { margin: 8px auto 0; max-width: 640px; }
+.bc-bon { position: relative; background: var(--cream); border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: -12px; padding: 56px 40px 40px; text-align: center; color: var(--dark); }
+.bc-bon__marque { display: block; font-family: var(--font-sans); font-size: 22px; letter-spacing: 8px; text-transform: uppercase; }
+.bc-bon__by { display: block; font-family: var(--font-script); font-size: 20px; color: var(--gold); margin-top: 2px; }
+.bc-bon__titre { display: block; font-family: var(--font-serif); font-style: italic; font-size: 46px; font-weight: 300; margin: 28px 0 20px; }
+.bc-bon__pour { font-size: 15px; letter-spacing: 1px; }
+.bc-bon__pour strong { font-family: var(--font-serif); font-size: 26px; font-weight: 400; font-style: italic; margin-left: 4px; }
+.bc-bon__de { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+.bc-bon__soin { font-family: var(--font-serif); font-size: 26px; margin: 26px auto 0; padding-top: 22px; border-top: 1px solid var(--gold); max-width: 380px; }
+.bc-bon__mot { font-family: var(--font-serif); font-style: italic; font-size: 18px; color: var(--text-muted); margin-top: 16px; overflow-wrap: anywhere; }
+.bc-bon__pied { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; font-size: 12px; letter-spacing: 1px; color: var(--text-muted); margin-top: 32px; }
+.bc-bon__pied strong { color: var(--dark); font-weight: 400; }
+.bc-bon__infos { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-top: 14px; }
+.bc-fin__actions { margin-top: 24px; }
+.bc-fin .bc-fin__garder { margin: 12px 0 0; line-height: 1.6; }
+.bc-fin__accueil { margin-top: 28px; }
+@media (max-width: 640px) {
+  .bc-bon { padding: 44px 22px 30px; }
+  .bc-bon__titre { font-size: 36px; }
+}
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  body > *:not(.bc-tunnel), .bc-etapes, .bc-offre, .bc-fin__intro, .bc-fin__actions,
+  .bc-fin__garder, .bc-fin__accueil, .neige { display: none !important; }
+  body, .bc-tunnel { background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .bc-imprimable { max-width: none; margin: 0; }
+  .bc-bon { -webkit-print-color-adjust: exact; print-color-adjust: exact; page-break-inside: avoid; }
 }

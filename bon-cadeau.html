@@ -111,7 +111,8 @@
     </div>
     <ul class="bc-rassurance">
       <li>Paiement sécurisé par Stripe (carte, Apple Pay, Google Pay)</li>
-      <li>Bon cadeau envoyé par email à <strong id="bc-recap-email"></strong></li>
+      <li>Bon cadeau à imprimer ou enregistrer dès le paiement, sans le prix</li>
+      <li>Confirmation envoyée à <strong id="bc-recap-email"></strong></li>
       <li>À utiliser à l'institut, sur rendez-vous</li>
     </ul>
     <p class="bc-erreur" id="bc-paiement-erreur" hidden></p>
@@ -124,10 +125,32 @@
 
   <!-- Après le paiement -->
   <div class="bc-panneau bc-fin" data-panneau="ok" hidden>
-    <span class="label">✦</span>
-    <h2 class="bc-titre">Merci pour votre commande !</h2>
-    <p>Votre paiement a bien été reçu.<br>Justine prépare votre bon cadeau et vous l'envoie par email.</p>
-    <a href="index.html" class="btn btn--outline">Retour à l'accueil</a>
+    <div class="bc-fin__intro">
+      <span class="label">✦</span>
+      <h2 class="bc-titre">Merci pour votre commande !</h2>
+      <p id="bc-fin-texte">Votre paiement a bien été reçu.</p>
+    </div>
+    <div class="bc-imprimable" id="bc-imprimable" hidden>
+      <div class="bc-bon">
+        <span class="bc-bon__marque">Casa d'Oro</span>
+        <span class="bc-bon__by">by Justine</span>
+        <span class="bc-bon__titre">Bon cadeau</span>
+        <p class="bc-bon__pour">Offert à <strong id="bc-bon-pour"></strong></p>
+        <p class="bc-bon__de">de la part de <span id="bc-bon-de"></span></p>
+        <p class="bc-bon__soin" id="bc-bon-soin"></p>
+        <p class="bc-bon__mot" id="bc-bon-mot" hidden></p>
+        <div class="bc-bon__pied">
+          <span>Valable jusqu'au <strong id="bc-bon-fin"></strong></span>
+          <span>Code <strong id="bc-bon-code"></strong></span>
+        </div>
+        <p class="bc-bon__infos">Sur rendez-vous · 06 47 08 30 60 · Ajaccio, Corse</p>
+      </div>
+      <div class="bc-fin__actions">
+        <button type="button" class="btn btn--dark" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
+      </div>
+      <p class="bc-aide bc-fin__garder">Gardez le lien de cette page : il permet de retrouver le bon cadeau à tout moment.</p>
+    </div>
+    <a href="index.html" class="btn btn--outline bc-fin__accueil">Retour à l'accueil</a>
   </div>
   <div class="bc-panneau bc-fin" data-panneau="demande" hidden>
     <span class="label">✦</span>

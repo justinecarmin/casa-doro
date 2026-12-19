@@ -179,10 +179,39 @@
     }
   }
 
+  // Après le paiement : affiche le bon cadeau à imprimer (sans le prix)
+  async function afficherBon(session) {
+    const texte = $('bc-fin-texte');
+    if (!session) { texte.innerHTML = 'Votre paiement a bien été reçu.<br>Justine vous envoie votre bon cadeau par email.'; return; }
+    texte.textContent = 'Préparation de votre bon cadeau…';
+    for (let essai = 0; essai < 4; essai++) {
+      try {
+        const res = await fetch('/.netlify/functions/bon-cadeau-voir?session=' + encodeURIComponent(session));
+        if (res.ok) {
+          const b = await res.json();
+          const date = iso => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+          $('bc-bon-pour').textContent = b.pour;
+          $('bc-bon-de').textContent = b.de;
+          $('bc-bon-soin').textContent = b.cadeau === 'Montant libre' ? 'Un moment de soin à choisir' : b.cadeau;
+          $('bc-bon-mot').hidden = !b.mot;
+          $('bc-bon-mot').textContent = b.mot ? `« ${b.mot} »` : '';
+          $('bc-bon-fin').textContent = date(b.fin);
+          $('bc-bon-code').textContent = b.code;
+          texte.innerHTML = 'Votre paiement a bien été reçu. Voici votre bon cadeau,<br>prêt à imprimer ou à enregistrer.';
+          $('bc-imprimable').hidden = false;
+          return;
+        }
+        if (res.status !== 402) break; // 402 : paiement en cours de validation, on réessaie
+      } catch { /* nouvel essai */ }
+      await new Promise(r => setTimeout(r, 2000));
+    }
+    texte.innerHTML = 'Votre paiement a bien été reçu.<br>Justine vous envoie votre bon cadeau par email.';
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     if (!$('bc-tunnel')) return;
     const params = new URLSearchParams(location.search);
-    if (params.get('paiement') === 'ok') { allerA('ok'); return; }
+    if (params.get('paiement') === 'ok') { allerA('ok'); afficherBon(params.get('session')); return; }
 
     document.addEventListener('click', e => {
       const r = e.target.closest('[data-retour]');
