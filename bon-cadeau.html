@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Offrir un bon cadeau — Casa d'Oro by Justine</title>
+  <meta name="description" content="Offrez un soin, une cure ou un montant libre chez Casa d'Oro à Ajaccio. Choisissez, personnalisez et payez en ligne en toute sécurité.">
+  <meta property="og:title" content="Offrir un bon cadeau — Casa d'Oro by Justine">
+  <meta property="og:description" content="Offrez un soin, une cure ou un montant libre. Paiement sécurisé en ligne.">
+  <meta property="og:type" content="website">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="apple-touch-icon-precomposed" href="/apple-touch-icon-precomposed.png">
+  <link rel="icon" type="image/png" href="/favicon.ico">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js" defer></script>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav__logo">Casa d'Oro</a>
+  <button class="nav__gift" onclick="ouvrirBonCadeau()"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>Bons cadeaux</button>
+
+  <a href="tel:+33647083060" class="nav__phone nav__phone--bar"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:5px;margin-bottom:1px;"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>+33 6 47 08 30 60</a>
+  <button class="nav__toggle" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav__links">
+    <li><a href="soins.html">Soins</a></li>
+    <li><a href="formations.html">Formations</a></li>
+    <li><a href="a-propos.html">À Propos</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="tel:+33647083060" class="nav__phone"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:5px;margin-bottom:1px;"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>+33 6 47 08 30 60</a></li>
+    <li><a href="https://widget.treatwell.fr/salon/casa-doro/" target="_blank" rel="noopener" class="nav__cta">Réserver</a></li>
+  </ul>
+</nav>
+
+<section class="hero hero--inner">
+  <div class="hero__content">
+    <span class="hero__pre label">Casa d'Oro by Justine</span>
+    <h1 class="hero__title heading">Offrir un bon cadeau</h1>
+    <div class="hero__divider"></div>
+  </div>
+</section>
+
+<section class="section bc-tunnel" id="bc-tunnel">
+  <ol class="bc-etapes" aria-label="Étapes">
+    <li class="bc-etapes__item" data-etape="1"><span>1</span>Le cadeau</li>
+    <li class="bc-etapes__item" data-etape="2"><span>2</span>Personnalisation</li>
+    <li class="bc-etapes__item" data-etape="3"><span>3</span>Paiement</li>
+  </ol>
+
+  <p class="bc-offre" id="bc-offre" hidden></p>
+
+  <!-- Étape 1 : choix du cadeau -->
+  <div class="bc-panneau" data-panneau="1">
+    <h2 class="bc-titre">Que souhaitez-vous offrir ?</h2>
+    <div id="bc-catalogue"><p class="bc-chargement">Chargement…</p></div>
+    <div class="bc-libre" id="bc-libre" hidden>
+      <label class="form__label" for="bc-libre-montant">Montant du bon cadeau (€)</label>
+      <div class="bc-libre__ligne">
+        <input class="form__input" type="number" id="bc-libre-montant" inputmode="numeric" placeholder="Ex : 100">
+        <button type="button" class="btn btn--dark" id="bc-libre-ok">Continuer →</button>
+      </div>
+      <p class="bc-erreur" id="bc-libre-erreur" hidden></p>
+    </div>
+  </div>
+
+  <!-- Étape 2 : personnalisation -->
+  <form class="bc-panneau" data-panneau="2" id="bc-form-perso" hidden novalidate>
+    <h2 class="bc-titre">Personnalisez votre bon cadeau</h2>
+    <p class="bc-rappel" id="bc-rappel-2"></p>
+    <div class="bc-grille">
+      <div class="form__group">
+        <label class="form__label" for="bc-offreur">De la part de</label>
+        <input class="form__input" type="text" id="bc-offreur" required maxlength="80" placeholder="Votre prénom et nom" autocomplete="name">
+      </div>
+      <div class="form__group">
+        <label class="form__label" for="bc-destinataire">Pour</label>
+        <input class="form__input" type="text" id="bc-destinataire" required maxlength="80" placeholder="Prénom de la personne">
+      </div>
+    </div>
+    <div class="form__group">
+      <label class="form__label" for="bc-message">Petit mot (facultatif)</label>
+      <textarea class="form__textarea bc-message" id="bc-message" maxlength="300" placeholder="Joyeux Noël ! Prends soin de toi…"></textarea>
+    </div>
+    <div class="form__group">
+      <label class="form__label" for="bc-email">Votre email</label>
+      <input class="form__input" type="email" id="bc-email" required maxlength="120" placeholder="votre@email.com" autocomplete="email">
+      <p class="bc-aide">Le bon cadeau vous sera envoyé à cette adresse.</p>
+    </div>
+    <p class="bc-erreur" id="bc-perso-erreur" hidden></p>
+    <div class="bc-actions">
+      <button type="button" class="btn btn--outline" data-retour="1">← Retour</button>
+      <button type="submit" class="btn btn--dark">Continuer →</button>
+    </div>
+  </form>
+
+  <!-- Étape 3 : récapitulatif et paiement -->
+  <div class="bc-panneau" data-panneau="3" hidden>
+    <h2 class="bc-titre">Récapitulatif</h2>
+    <div class="bc-carte">
+      <span class="bc-carte__marque">Casa d'Oro</span>
+      <span class="label">Bon cadeau</span>
+      <p class="bc-carte__soin" id="bc-recap-soin"></p>
+      <p class="bc-carte__pour" id="bc-recap-pour"></p>
+      <p class="bc-carte__mot" id="bc-recap-mot" hidden></p>
+      <p class="bc-carte__prix" id="bc-recap-prix"></p>
+      <p class="bc-carte__validite" id="bc-recap-validite"></p>
+    </div>
+    <ul class="bc-rassurance">
+      <li>Paiement sécurisé par Stripe (carte, Apple Pay, Google Pay)</li>
+      <li>Bon cadeau envoyé par email à <strong id="bc-recap-email"></strong></li>
+      <li>À utiliser à l'institut, sur rendez-vous</li>
+    </ul>
+    <p class="bc-erreur" id="bc-paiement-erreur" hidden></p>
+    <div class="bc-actions">
+      <button type="button" class="btn btn--outline" data-retour="2">← Modifier</button>
+      <button type="button" class="btn btn--dark" id="bc-payer">Payer</button>
+    </div>
+    <p class="bc-cgv">En payant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a>.</p>
+  </div>
+
+  <!-- Après le paiement -->
+  <div class="bc-panneau bc-fin" data-panneau="ok" hidden>
+    <span class="label">✦</span>
+    <h2 class="bc-titre">Merci pour votre commande !</h2>
+    <p>Votre paiement a bien été reçu.<br>Justine prépare votre bon cadeau et vous l'envoie par email.</p>
+    <a href="index.html" class="btn btn--outline">Retour à l'accueil</a>
+  </div>
+  <div class="bc-panneau bc-fin" data-panneau="demande" hidden>
+    <span class="label">✦</span>
+    <h2 class="bc-titre">Demande bien reçue !</h2>
+    <p>Justine vous envoie très vite le lien de paiement par email,<br>puis votre bon cadeau.</p>
+    <a href="index.html" class="btn btn--outline">Retour à l'accueil</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__logo">Casa d'Oro</div>
+  <div class="footer__info">
+    Ajaccio, Corse<br>
+    @casa_doro_ajaccio<br>
+    cabinetcasadoro@gmail.com
+  </div>
+  <div class="footer__links">
+    <a href="https://www.facebook.com/profile.php?id=61555334470546" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.instagram.com/casa_doro_ajaccio" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://widget.treatwell.fr/salon/casa-doro/" target="_blank" rel="noopener">Treatwell</a>
+    <a href="contact.html">Contact</a>
+    <a href="cgv.html">CGV</a>
+  </div>
+  <div class="footer__copy">© 2026 Casa d'Oro by Justine · Ajaccio</div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/bon-cadeau.js"></script>
+</body>
+</html>

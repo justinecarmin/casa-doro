@@ -1,0 +1,49 @@
+{
+  "validite_normale": "12 mois",
+  "offre": {
+    "fin": "2026-12-24",
+    "label": "Offre de Noël",
+    "validite": "3 mois",
+    "prix": {
+      "drainage": 130,
+      "remodelage": 130,
+      "madotherapie": 130,
+      "body-care-1h15": 130,
+      "body-care-1h45": 180,
+      "face-care": 100
+    }
+  },
+  "montant_libre": { "min": 20, "max": 3000 },
+  "categories": [
+    {
+      "titre": "Soins corps & visage",
+      "cadeaux": [
+        { "id": "drainage", "nom": "Drainage lymphatique Renata França", "detail": "1h15", "prix": 150, "lien_stripe": "https://buy.stripe.com/3cIbJ201MbN70dAfvldEs02" },
+        { "id": "remodelage", "nom": "Remodelage Renata França", "detail": "1h15", "prix": 150, "lien_stripe": "https://buy.stripe.com/3cIbJ201MbN70dAfvldEs02" },
+        { "id": "madotherapie", "nom": "Madothérapie Olfa Perbal Paris", "detail": "1h15", "prix": 150, "lien_stripe": "https://buy.stripe.com/3cIbJ201MbN70dAfvldEs02" },
+        { "id": "body-care-1h15", "nom": "Body Care", "detail": "1h15", "prix": 150, "lien_stripe": "https://buy.stripe.com/3cIbJ201MbN70dAfvldEs02" },
+        { "id": "body-care-1h45", "nom": "Body Care", "detail": "1h45", "prix": 200, "lien_stripe": "https://buy.stripe.com/cNicN66qa4kFbWicj9dEs03" },
+        { "id": "face-care", "nom": "Face Care", "detail": "1h", "prix": 125, "lien_stripe": "https://buy.stripe.com/28E7sM3dY5oJ5xU6YPdEs01" }
+      ]
+    },
+    {
+      "titre": "Bien-être",
+      "cadeaux": [
+        { "id": "reiki", "nom": "Reiki Usui Tibétain", "detail": "1 séance", "prix": 80, "lien_stripe": "https://buy.stripe.com/28E3cw7ue4kFf8ubf5dEs00" },
+        { "id": "bain-sonore", "nom": "Bain sonore individuel", "detail": "1 séance", "prix": 80, "lien_stripe": "https://buy.stripe.com/28E3cw7ue4kFf8ubf5dEs00" },
+        { "id": "reiki-x4", "nom": "Forfait Reiki", "detail": "4 séances", "prix": 280, "lien_stripe": "https://buy.stripe.com/cNifZi6qaeZjaSe5ULdEs04" }
+      ]
+    },
+    {
+      "titre": "Cures",
+      "cadeaux": [
+        { "id": "cure-corps-5-1h15", "nom": "Cure corps", "detail": "5 séances de 1h15", "prix": 650, "lien_stripe": "https://buy.stripe.com/7sY28s9Cm5oJd0m5ULdEs06" },
+        { "id": "cure-corps-10-1h15", "nom": "Cure corps", "detail": "10 séances de 1h15", "prix": 1100, "lien_stripe": "https://buy.stripe.com/fZu9AU7ue4kFgcygzpdEs09" },
+        { "id": "cure-corps-5-1h45", "nom": "Cure corps", "detail": "5 séances de 1h45", "prix": 900, "lien_stripe": "https://buy.stripe.com/cNidRa15Q8AV2lI5ULdEs07" },
+        { "id": "cure-corps-10-1h45", "nom": "Cure corps", "detail": "10 séances de 1h45", "prix": 1600, "lien_stripe": "https://buy.stripe.com/bJe7sM15QdVff8u4QHdEs0a" },
+        { "id": "cure-visage-5", "nom": "Cure visage", "detail": "5 séances", "prix": 550, "lien_stripe": "https://buy.stripe.com/6oUaEYdSC9EZgcygzpdEs05" },
+        { "id": "cure-visage-10", "nom": "Cure visage", "detail": "10 séances", "prix": 1000, "lien_stripe": "https://buy.stripe.com/4gMeVe4i204p8K696XdEs08" }
+      ]
+    }
+  ]
+}
