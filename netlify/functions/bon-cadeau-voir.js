@@ -1,5 +1,7 @@
 // Renvoie les informations d'un bon cadeau payé (sans le prix), pour l'afficher et l'imprimer.
 // Appel : /.netlify/functions/bon-cadeau-voir?session=cs_live_...
+const { envoyerBonCadeau } = require('../lib/email-bon-cadeau.js');
+
 const reponse = (statusCode, data) => ({
   statusCode,
   headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
@@ -32,7 +34,7 @@ exports.handler = async (event) => {
 
     const achat = new Date(s.created * 1000);
     const mois = parseInt(m.validite, 10) || 12;
-    return reponse(200, {
+    const bon = {
       code: m.code || session.slice(-8).toUpperCase(),
       cadeau: m.cadeau,
       pour: m.pour,
@@ -40,7 +42,31 @@ exports.handler = async (event) => {
       mot: m.petit_mot || '',
       achat: achat.toISOString(),
       fin: ajouterMois(achat, mois).toISOString(),
-    });
+    };
+
+    // Envoi du bon par email, une seule fois par commande
+    const email = (s.customer_details && s.customer_details.email) || s.customer_email || '';
+    let emailEnvoye = m.email_envoye === '1';
+    if (!emailEnvoye && email) {
+      const site = process.env.URL || `https://${event.headers.host}`;
+      try {
+        emailEnvoye = await envoyerBonCadeau({
+          bon, destinataire: email,
+          lien: `${site}/bon-cadeau.html?paiement=ok&session=${session}`,
+        });
+        if (emailEnvoye) {
+          await fetch(`https://api.stripe.com/v1/checkout/sessions/${session}`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${cle}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'metadata[email_envoye]=1',
+          });
+        }
+      } catch (err) {
+        console.error('Envoi du bon cadeau impossible :', err.message);
+        emailEnvoye = false;
+      }
+    }
+    return reponse(200, { ...bon, email: emailEnvoye ? email : '' });
   } catch (err) {
     return reponse(502, { erreur: 'Erreur de connexion à Stripe' });
   }

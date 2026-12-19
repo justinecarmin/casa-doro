@@ -1,0 +1,8 @@
+{
+  "name": "casa-doro",
+  "private": true,
+  "description": "Site Casa d'Oro by Justine — dépendances des fonctions Netlify",
+  "dependencies": {
+    "nodemailer": "10.6.3"
+  }
+}

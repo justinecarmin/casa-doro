@@ -197,7 +197,9 @@
           $('bc-bon-mot').textContent = b.mot ? `« ${b.mot} »` : '';
           $('bc-bon-fin').textContent = date(b.fin);
           $('bc-bon-code').textContent = b.code;
-          texte.innerHTML = 'Votre paiement a bien été reçu. Voici votre bon cadeau,<br>prêt à imprimer ou à enregistrer.';
+          texte.innerHTML = 'Votre paiement a bien été reçu. Voici votre bon cadeau,<br>prêt à imprimer ou à enregistrer.'
+            + (b.email ? '<br>Il vous a aussi été envoyé par email à <strong></strong>.' : '');
+          if (b.email) texte.querySelector('strong').textContent = b.email;
           $('bc-imprimable').hidden = false;
           return;
         }
